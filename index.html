@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Message for Trisha 💖</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --misty1: #c1e3e1;
+        --misty2: #f8d9e0;
+        --misty4: #d3cce3;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, var(--misty2), var(--misty1));
+        color: #333;
+        text-align: center;
+        overflow: hidden;
+        flex-direction: column;
+        padding: 20px;
+      }
+      .photo {
+        width: min(300px, 80vw);
+        border-radius: 16px;
+        margin-bottom: 24px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .message {
+        font-size: clamp(18px, 2.5vw, 28px);
+        line-height: 1.6;
+        max-width: 800px;
+        white-space: pre-wrap;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 24px 32px;
+        border-radius: 24px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        position: relative;
+        z-index: 1;
+      }
+      .type {
+        display: inline-block;
+        white-space: nowrap;
+        border-right: 3px solid #333;
+        animation: caret 1s step-end infinite;
+      }
+      @keyframes caret {
+        50% {
+          border-color: transparent;
+        }
+      }
+      .heart,
+      .flower {
+        position: fixed;
+        top: 110vh;
+        left: 50%;
+        font-size: 18px;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translate(-50%, 0) scale(0.6);
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translate(calc(-50% + var(--dx)), -120vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img src="first.jpg" alt="Our first meet photo" class="photo" />
+    <div class="message" id="message"></div>
+
+    <script>
+      // ---------- FLOATING HEARTS ----------
+      const rand = (min, max) => Math.random() * (max - min) + min;
+      function spawnHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent =
+          Math.random() > 0.5 ? "💖" : Math.random() > 0.5 ? "💗" : "💞";
+        h.style.left = rand(2, 98) + "vw";
+        h.style.fontSize = rand(16, 30) + "px";
+        h.style.animation = `floatUp ${rand(7, 12)}s linear forwards`;
+        h.style.setProperty("--dx", rand(-25, 25) + "vw");
+        document.body.appendChild(h);
+        requestAnimationFrame(() => (h.style.opacity = 1));
+        setTimeout(() => h.remove(), 13000);
+      }
+      setInterval(spawnHeart, 350);
+
+      // ---------- FALLING FLOWERS ----------
+      const flowerSet = ["🌸", "🌷", "💮", "🌺", "🌼", "🌻"];
+      function spawnFlower() {
+        const f = document.createElement("div");
+        f.className = "flower";
+        f.textContent = flowerSet[Math.floor(Math.random() * flowerSet.length)];
+        f.style.left = rand(0, 100) + "vw";
+        f.style.fontSize = rand(16, 34) + "px";
+        const dur = rand(4, 7) * 1000;
+        f.animate(
+          [
+            { transform: `translateY(-2vh) rotate(0deg)` },
+            {
+              transform: `translate(${rand(
+                -20,
+                20
+              )}vw,110vh) rotate(${Math.floor(rand(180, 1080))}deg)`,
+            },
+          ],
+          {
+            duration: dur,
+            easing: "cubic-bezier(.2,.8,.2,1)",
+            fill: "forwards",
+          }
+        );
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), dur + 80);
+      }
+      setInterval(spawnFlower, 500);
+
+      // ---------- 500+ MESSAGES ----------
+      const messages = [
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "স্মৃতির মুহূর্তগুলো চিরকাল হৃদয়ে থাকবে। ✨",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "তুমি আছো বলেই জীবন আনন্দময়। ✨",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "তোমার কথা ভাবলেই মন ভরে যায়। 💐",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "তুমি আমার জীবনের চিরন্তন আনন্দ। ✨",
+        "আজকের রাতটা তোমার স্বপ্নে সুন্দর হোক। 💖",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "Keep smiling, the world needs your light. ✨",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "Your kindness makes the world brighter. 💖",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Let every step you take today be blessed. 🌸",
+        "Shine bright, just like your beautiful soul. ✨",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "তোমার কথা ভাবলেই মন ভরে যায়। 💐",
+        "তোমার কথা ভাবলেই মন ভরে যায়। 💐",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Let today be as amazing as you are. 🌷",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Smile, because you make the world a better place. 🌷",
+        "Life feels sweeter with you around. 🌷",
+        "Let today be as amazing as you are. 🌷",
+        "May your dreams be colorful and happy. 🌷",
+        "Life feels sweeter with you around. 🌷",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "May your dreams be colorful and happy. 🌷",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Thinking of you makes my day brighter. ✨",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Wishing you a day full of joy and love. 💖",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "Wishing you a day full of joy and love. 💖",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Keep smiling, the world needs your light. ✨",
+        "Every moment with you feels magical. ✨",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "Thinking of you makes my day brighter. ✨",
+        "Your kindness makes the world brighter. 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "Smile, because you make the world a better place. 🌷",
+        "Sending you hugs and positive energy today. 💐",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Wishing you a day full of joy and love. 💖",
+        "Your kindness makes the world brighter. 💖",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "Every sunrise reminds me of your smile. 🌞",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "Wishing you a day full of joy and love. 💖",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Thinking of you makes my day brighter. ✨",
+        "Life is beautiful because you are in it. 💕",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "Every moment with you feels magical. ✨",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "Sending you love and positive vibes today. 💖",
+        "Your kindness makes the world brighter. 💖",
+        "Thinking of you makes my day brighter. ✨",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Life feels sweeter with you around. 🌷",
+        "Wishing you a day full of joy and love. 💖",
+        "Your presence lights up my heart. 💖",
+        "Life feels sweeter with you around. 🌷",
+        "Life is beautiful because you are in it. 💕",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "Smile, because you make the world a better place. 🌷",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "Keep smiling, the world needs your light. ✨",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "Let every step you take today be blessed. 🌸",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Life feels sweeter with you around. 🌷",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "Let every step you take today be blessed. 🌸",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Keep smiling, the world needs your light. ✨",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Your laughter makes my mornings perfect. ✨",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "Thinking of you keeps my heart warm. 🌸",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "Your presence lights up my heart. 💖",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Wishing you endless happiness and smiles. 💕",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Thinking of you keeps my heart warm. 🌸",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Every moment with you feels magical. ✨",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "May your dreams be colorful and happy. 🌷",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "Your laughter makes my mornings perfect. ✨",
+        "Thinking of you keeps my heart warm. 🌸",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "Life is beautiful because you are in it. 💕",
+        "Life is beautiful because you are in it. 💕",
+        "Life is beautiful because you are in it. 💕",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "Life feels sweeter with you around. 🌷",
+        "Wishing you a day full of joy and love. 💖",
+        "Life is beautiful because you are in it. 💕",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "Every moment with you feels magical. ✨",
+        "Let every step you take today be blessed. 🌸",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Keep smiling, the world needs your light. ✨",
+        "Let today be as amazing as you are. 🌷",
+        "Your laughter makes my mornings perfect. ✨",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "Sending you hugs and positive energy today. 💐",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "May your dreams be colorful and happy. 🌷",
+        "Smile, because you make the world a better place. 🌷",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Let every step you take today be blessed. 🌸",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Every moment with you feels magical. ✨",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Thinking of you makes my day brighter. ✨",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "Every moment with you feels magical. ✨",
+        "Let every step you take today be blessed. 🌸",
+        "Sending you hugs and positive energy today. 💐",
+        "Sending you love and positive vibes today. 💖",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "May your dreams be colorful and happy. 🌷",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Every sunrise reminds me of your smile. 🌞",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Thinking of you makes my day brighter. ✨",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "তোমার কথা ভাবলেই মন ভরে যায়। 💐",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "Keep smiling, the world needs your light. ✨",
+        "Every moment with you feels magical. ✨",
+        "Wishing you a day full of joy and love. 💖",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Sending you love and positive vibes today. 💖",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "Every moment with you feels magical. ✨",
+        "Your presence lights up my heart. 💖",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Sending you hugs and positive energy today. 💐",
+        "Your kindness makes the world brighter. 💖",
+        "Wishing you endless happiness and smiles. 💕",
+        "Every moment with you feels magical. ✨",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "Sending you love and positive vibes today. 💖",
+        "Keep smiling, the world needs your light. ✨",
+        "May your dreams be colorful and happy. 🌷",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Sending you love and positive vibes today. 💖",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Every moment with you feels magical. ✨",
+        "Your laughter makes my mornings perfect. ✨",
+        "Sending you hugs and positive energy today. 💐",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "May your dreams be colorful and happy. 🌷",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "Your laughter makes my mornings perfect. ✨",
+        "Wishing you endless happiness and smiles. 💕",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Every sunrise reminds me of your smile. 🌞",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Every sunrise reminds me of your smile. 🌞",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Life feels sweeter with you around. 🌷",
+        "Your laughter makes my mornings perfect. ✨",
+        "Wishing you endless happiness and smiles. 💕",
+        "Life feels sweeter with you around. 🌷",
+        "Life feels sweeter with you around. 🌷",
+        "Let every step you take today be blessed. 🌸",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Your presence lights up my heart. 💖",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Keep smiling, the world needs your light. ✨",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Thinking of you makes my day brighter. ✨",
+        "Your kindness makes the world brighter. 💖",
+        "May your dreams be colorful and happy. 🌷",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Thinking of you makes my day brighter. ✨",
+        "Your presence lights up my heart. 💖",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Thinking of you keeps my heart warm. 🌸",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Every moment with you feels magical. ✨",
+        "Your kindness makes the world brighter. 💖",
+        "Your presence lights up my heart. 💖",
+        "Life is beautiful because you are in it. 💕",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Keep smiling, the world needs your light. ✨",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Every sunrise reminds me of your smile. 🌞",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Wishing you endless happiness and smiles. 💕",
+        "Keep smiling, the world needs your light. ✨",
+        "Every sunrise reminds me of your smile. 🌞",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "Shine bright, just like your beautiful soul. ✨",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "Thinking of you keeps my heart warm. 🌸",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Thinking of you makes my day brighter. ✨",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Thinking of you makes my day brighter. ✨",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Shine bright, just like your beautiful soul. ✨",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "May your dreams be colorful and happy. 🌷",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Life is beautiful because you are in it. 💕",
+        "Let today be as amazing as you are. 🌷",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Every sunrise reminds me of your smile. 🌞",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "Sending you hugs and positive energy today. 💐",
+        "May your dreams be colorful and happy. 🌷",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Your kindness makes the world brighter. 💖",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "Keep smiling, the world needs your light. ✨",
+        "Your presence lights up my heart. 💖",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Wishing you endless happiness and smiles. 💕",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Smile, because you make the world a better place. 🌷",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "May your dreams be colorful and happy. 🌷",
+        "Life is beautiful because you are in it. 💕",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Your laughter makes my mornings perfect. ✨",
+        "Shine bright, just like your beautiful soul. ✨",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "Every sunrise reminds me of your smile. 🌞",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Sending you love and positive vibes today. 💖",
+        "Every moment with you feels magical. ✨",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Your kindness makes the world brighter. 💖",
+        "Your presence lights up my heart. 💖",
+        "Let today be as amazing as you are. 🌷",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Let today be as amazing as you are. 🌷",
+        "Your laughter makes my mornings perfect. ✨",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "Sending you hugs and positive energy today. 💐",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Let every step you take today be blessed. 🌸",
+        "May your dreams be colorful and happy. 🌷",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Keep smiling, the world needs your light. ✨",
+        "May your dreams be colorful and happy. 🌷",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Your kindness makes the world brighter. 💖",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Keep smiling, the world needs your light. ✨",
+        "Let every step you take today be blessed. 🌸",
+        "Let today be as amazing as you are. 🌷",
+        "Keep smiling, the world needs your light. ✨",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Your laughter makes my mornings perfect. ✨",
+        "Keep smiling, the world needs your light. ✨",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Your laughter makes my mornings perfect. ✨",
+        "Thinking of you keeps my heart warm. 🌸",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "Your presence lights up my heart. 💖",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "Sending you hugs and positive energy today. 💐",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Thinking of you keeps my heart warm. 🌸",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Thinking of you keeps my heart warm. 🌸",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Sending you love and positive vibes today. 💖",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "Let every step you take today be blessed. 🌸",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Wishing you endless happiness and smiles. 💕",
+        "Sending you love and positive vibes today. 💖",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Let today be as amazing as you are. 🌷",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "Sending you love and positive vibes today. 💖",
+        "Sending you hugs and positive energy today. 💐",
+        "Shine bright, just like your beautiful soul. ✨",
+        "তোমার কথা ভাবলেই মন ভরে যায়। 💐",
+        "Life feels sweeter with you around. 🌷",
+        "Life is beautiful because you are in it. 💕",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Let today be as amazing as you are. 🌷",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Your presence lights up my heart. 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Your kindness makes the world brighter. 💖",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "Life is beautiful because you are in it. 💕",
+        "Life feels sweeter with you around. 🌷",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "Wishing you a day full of joy and love. 💖",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "Smile, because you make the world a better place. 🌷",
+        "Let today be as amazing as you are. 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Shine bright, just like your beautiful soul. ✨",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Smile, because you make the world a better place. 🌷",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Your kindness makes the world brighter. 💖",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Life feels sweeter with you around. 🌷",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "Wishing you a day full of joy and love. 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "Smile, because you make the world a better place. 🌷",
+        "Life feels sweeter with you around. 🌷",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Sending you hugs and positive energy today. 💐",
+        "Your kindness makes the world brighter. 💖",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "Sending you love and positive vibes today. 💖",
+        "Thinking of you keeps my heart warm. 🌸",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "Life is beautiful because you are in it. 💕",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Your presence lights up my heart. 💖",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "Let today be as amazing as you are. 🌷",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "সকল স্বপ্ন তোমার হাসিতে রঙিন হোক। 💖",
+        "Every moment with you feels magical. ✨",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "Let every step you take today be blessed. 🌸",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "আজকের দিনটি শুধু তোমার হাসিতে ভরা হোক। 💕",
+        "Sending you love and positive vibes today. 💖",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Keep smiling, the world needs your light. ✨",
+        "আমি প্রতিদিন তোমার হাসি দেখতে চাই। ✨",
+        "Thinking of you makes my day brighter. ✨",
+        "তোমার চোখের হাসিতে আমার সকাল শুরু হয়। 🌸",
+        "Sending you hugs and positive energy today. 💐",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Life feels sweeter with you around. 🌷",
+        "তুমি আছো বলেই জীবন সুন্দর। 🌸",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Wishing you endless happiness and smiles. 💕",
+        "Thinking of you keeps my heart warm. 🌸",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Wishing you endless happiness and smiles. 💕",
+        "Your presence lights up my heart. 💖",
+        "তোমার স্মৃতিতে আমার মন ভরে যায়। 💖",
+        "আজকের দিনটি তোমার জন্য রঙিন হোক। 💖",
+        "প্রতিটি মুহূর্ত তোমার সাথে স্পেশাল। 🌷",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Life feels sweeter with you around. 🌷",
+        "তুমি আমার জীবনের সবচেয়ে সুন্দর অংশ। 🌷",
+        "Let today be as amazing as you are. 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "Good morning! May your day be as bright as your smile. 🌞",
+        "Sending you hugs and positive energy today. 💐",
+        "Your presence lights up my heart. 💖",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "তোমার সঙ্গেই প্রতিটি সকাল সুন্দর। 🌸",
+        "সকল দিন তোমার জন্য সুখময় হোক। 💖",
+        "Wishing you endless happiness and smiles. 💕",
+        "Keep smiling, the world needs your light. ✨",
+        "Shine bright, just like your beautiful soul. ✨",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "আজকের দিনটা শুধু তোমার জন্য। 💐",
+        "Sending you hugs and positive energy today. 💐",
+        "Every sunrise reminds me of your smile. 🌞",
+        "Your presence lights up my heart. 💖",
+        "Your laughter makes my mornings perfect. ✨",
+        "Let today be as amazing as you are. 🌷",
+        "Shine bright, just like your beautiful soul. ✨",
+        "Thinking of you keeps my heart warm. 🌸",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "প্রতি মুহূর্ত তোমার জন্য আনন্দময় হোক। 🌷",
+        "তোমার উপস্থিতি আমার হৃদয়কে উজ্জ্বল করে। 💕",
+        "Your kindness makes the world brighter. 💖",
+        "Life is beautiful because you are in it. 💕",
+        "তুমি আমার জীবনের সবচেয়ে মধুর স্মৃতি। 💖",
+        "আজকের সকালটা তোমার হাসিতে আলোকিত হোক। 💖",
+        "আজকের মুহূর্তগুলো তোমার ভালোবাসায় ভরা হোক। 🌸",
+        "প্রতি দিন তোমার ভালোবাসায় আলোকিত হোক। 💕",
+        "আজকের সকালটা তোমার ভালোবাসায় শুরু হোক। 💐",
+        "Shine bright, just like your beautiful soul. ✨",
+      ];
+      // ---------- SPECIAL DATES ----------
+      const specialMessages = {
+        "08-15": "শুভ জন্মদিন, Trisha! তোমার জন্য আমার সব ভালোবাসা। 🎂💖",
+        "07-09": "Happy Official Anniversary! আমাদের স্মরণীয় দিন। 💕",
+        "07-19":
+          "তুমি আমার জীবনের সেরা অংশ, ধন্যবাদ Trisha আমার জীবন সুন্দর করার জন্য। 💐",
+        "11-19":
+          "আজকের দিনটি খুব স্পেশাল, তুমি আমার জীবনে এসে যা নিয়ে এসেছো তা অমূল্য। 🌸",
+      };
+
+      // ---------- FIRST TALK DAYS ----------
+      function daysSinceFirstTalk() {
+        const firstDate = new Date(2024, 10, 17); // 17 Nov 2024
+        const today = new Date();
+        const diff = today - firstDate;
+        return Math.floor(diff / (1000 * 60 * 60 * 24));
+      }
+
+      // ---------- GET TODAY'S MESSAGE ----------
+      function getTodaysMessage() {
+        const today = new Date();
+        const mmdd =
+          (today.getMonth() + 1).toString().padStart(2, "0") +
+          "-" +
+          today.getDate().toString().padStart(2, "0");
+        if (specialMessages[mmdd]) return specialMessages[mmdd];
+        const dayIndex = Math.floor(
+          (today - new Date(2024, 0, 1)) / (1000 * 60 * 60 * 24)
+        );
+        return messages[dayIndex % messages.length];
+      }
+
+      // ---------- TYPEWRITER ----------
+      function typeWriter(text, element, speed = 50) {
+        let i = 0;
+        function type() {
+          if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+          }
+        }
+        type();
+      }
+
+      const msgEl = document.getElementById("message");
+      const talkDays = daysSinceFirstTalk();
+      const finalMsg = `আজ আমাদের প্রথম কথার ${talkDays}তম দিন।\n\n${getTodaysMessage()}`;
+      typeWriter(finalMsg, msgEl, 50);
+    </script>
+  </body>
+</html>
